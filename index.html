@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +10,78 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+/* Yaş Köprüsü: stiller */
+:root{
+  --ink:#0d0709; --ink2:#1a0d10; --ink3:#24131a; --border:#3a1a1e;
+  --cream:#fff1d2; --dim:#a8958c; --red:#c8322b; --red2:#9e2420;
+  --gold:#ffcf3a; --green:#5fcf7a; --orange:#ff8a3d; --teal:#5fd7ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--cream)}
+body{font:15px/1.5 Rubik,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+
+.top h1{margin:0 0 6px;font-size:30px;letter-spacing:-.5px}
+.top h1 span{color:var(--gold)}
+.lead{margin:0 0 18px;color:var(--dim);max-width:740px}
+
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:start}
+.card{min-width:0;background:var(--ink2);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:18px}
+.card h2.mt{margin-top:22px}
+.cardHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.cardHead h2{margin:0}
+.hint{margin:8px 0;font-size:13px;color:var(--dim)}
+
+button,.fileBtn{background:var(--ink3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover,.fileBtn:hover{border-color:var(--gold)}
+.fileBtn{display:inline-block;font-size:15px} .fileBtn input{display:none}
+input,select{background:var(--ink);border:1px solid var(--border);border-radius:7px;padding:6px 8px;min-width:0;outline:none;color-scheme:dark}
+input:focus,select:focus{border-color:var(--gold)}
+
+.people{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.people li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.dot{width:12px;height:12px;border-radius:50%}
+.people b{display:block}
+.people small{color:var(--dim);font-size:12px}
+.del{background:none;border:none;color:var(--dim);padding:4px 6px}
+.del:hover{color:var(--red)}
+.add{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-top:10px}
+.today{display:flex;flex-direction:column;gap:4px;margin-top:14px;font-size:12px;color:var(--dim)}
+.backup{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+
+.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.pick span{color:var(--gold);font-size:20px}
+.facts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.facts li{background:var(--ink);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:8px;padding:8px 12px}
+.facts li.past{border-left-color:var(--dim)}
+.facts li.future{border-left-color:var(--teal)}
+
+.timeline{position:relative;background:var(--ink);border:1px solid var(--border);border-radius:10px;padding:10px 10px 28px}
+.row{position:relative;height:26px;margin:4px 0}
+.row .bar{position:absolute;top:4px;height:18px;border-radius:5px;opacity:.85}
+.row .lbl{position:absolute;top:4px;font-size:12px;line-height:18px;padding:0 6px;color:var(--ink);font-weight:500;white-space:nowrap}
+.row .lbl.out{transform:translateX(-100%);color:var(--cream)}
+.axis{position:absolute;left:10px;right:10px;bottom:6px;height:16px;font-size:11px;color:var(--dim)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.nowline{position:absolute;top:6px;bottom:22px;width:2px;background:var(--gold)}
+
+.sum{display:flex;align-items:baseline;gap:6px}
+.sum b{font-size:36px;color:var(--gold);font-variant-numeric:tabular-nums}
+.sum span{color:var(--dim)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:500;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .top h1{font-size:24px}
+  .add{grid-template-columns:1fr 1fr}
+  .add button{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -60,6 +132,300 @@
   </main>
   <div class="toast" id="toast" role="status"></div>
 </div>
-<script type="module" src="app.mjs"></script>
+<script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Yaş Köprüsü: ekrana dokunmayan tarih hesapları (test.mjs bunları sınar)
+// Bütün tarihleri UTC gün sayısıyla hesaplıyorum; saat dilimi sonucu değiştirmesin.
+
+const DAY = 86400000;
+const YEAR_DAYS = 365.2425;
+const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+function parseDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const t = Date.UTC(y, mo - 1, d);
+  const back = new Date(t);
+  if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) return null;
+  return { y, m: mo, d };
+}
+
+const toDay = p => Math.round(Date.UTC(p.y, p.m - 1, p.d) / DAY);
+function fromDay(n) {
+  const t = new Date(n * DAY);
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+const iso = p => `${p.y}-${String(p.m).padStart(2, '0')}-${String(p.d).padStart(2, '0')}`;
+const trDate = p => `${p.d} ${AYLAR[p.m - 1]} ${p.y}`;
+const weekday = p => GUNLER[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()];
+
+// Türkçe ekler: isme ünlü uyumuna göre -in / -den ekler (Ali'nin, Ece'den, Ben'den)
+const UNLU = 'aıoueiöüAIOUEİÖÜ';
+function sonUnlu(ad) {
+  for (let i = ad.length - 1; i >= 0; i--) if (UNLU.includes(ad[i])) return ad[i].toLocaleLowerCase('tr-TR');
+  return 'e';
+}
+function ilgi(ad) {          // tamlayan eki: -ın/-in/-un/-ün (ünlüyle bitiyorsa n kaynaştırması)
+  const v = sonUnlu(ad);
+  const ek = 'aı'.includes(v) ? 'ın' : 'ei'.includes(v) ? 'in' : 'ou'.includes(v) ? 'un' : 'ün';
+  const sonHarf = ad.at(-1).toLocaleLowerCase('tr-TR');
+  return `${ad}'${UNLU.toLowerCase().includes(sonHarf) ? 'n' : ''}${ek}`;
+}
+function ayrilma(ad) {       // ayrılma eki: -dan/-den/-tan/-ten
+  const v = sonUnlu(ad);
+  const sert = 'fstkçşhp'.includes(ad.at(-1).toLocaleLowerCase('tr-TR'));
+  return `${ad}'${sert ? 't' : 'd'}${'aıou'.includes(v) ? 'an' : 'en'}`;
+}
+
+const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+
+// Doğum gününe n yıl ekler; 29 Şubat'ta doğanlar artık olmayan yıllarda 28 Şubat sayılır
+function addYears(p, n) {
+  const y = p.y + n;
+  if (p.m === 2 && p.d === 29 && !isLeap(y)) return { y, m: 2, d: 28 };
+  return { y, m: p.m, d: p.d };
+}
+
+// Tam yaş (o gün doğum günüyse yaş artmış sayılır)
+function ageOn(birth, date) {
+  let a = date.y - birth.y;
+  const bd = addYears(birth, a);
+  if (toDay(date) < toDay(bd)) a--;
+  return a;
+}
+
+const daysBetween = (a, b) => toDay(b) - toDay(a);
+
+function cleanPeople(list) {
+  const out = [];
+  for (const raw of Array.isArray(list) ? list : []) {
+    const ad = String(raw.ad || '').trim().slice(0, 24);
+    const dogum = parseDate(raw.dogum);
+    if (!ad || !dogum) continue;
+    out.push({ ad, dogum: iso(dogum) });
+  }
+  return out;
+}
+
+// İki kişi arasındaki ilginç tarihler
+function pairFacts(a, b, todayIso) {
+  const today = parseDate(todayIso);
+  const ba = parseDate(a.dogum), bb = parseDate(b.dogum);
+  if (!today || !ba || !bb) throw new Error('Tarihler okunamadı.');
+  const [old, young, bo, by] = toDay(ba) <= toDay(bb) ? [a, b, ba, bb] : [b, a, bb, ba];
+  const facts = [];
+  const gap = daysBetween(bo, by);
+  const yasO = ageOn(bo, today), yasY = ageOn(by, today);
+  facts.push({ id: 'fark', metin: `${old.ad}, ${ayrilma(young.ad)} ${Math.floor(gap / YEAR_DAYS)} yıl ${Math.round(gap % YEAR_DAYS)} gün büyük.`, deger: gap });
+
+  if (toDay(by) <= toDay(today)) {
+    // Küçük, büyüğün bugünkü yaşına ne zaman gelir?
+    const d1 = addYears(by, yasO);
+    facts.push({ id: 'yakalama', metin: `${young.ad}, ${ilgi(old.ad)} bugünkü yaşına (${yasO}) ${trDate(d1)} günü gelecek.`, tarih: iso(d1), yil: d1.y });
+    // Büyük, küçüğün bugünkü yaşındayken hangi yıldı?
+    const d2 = addYears(bo, yasY);
+    facts.push({ id: 'gecmis', metin: `${old.ad}, ${ilgi(young.ad)} bugünkü yaşındayken (${yasY}) yıl ${d2.y} idi.`, tarih: iso(d2), yil: d2.y });
+    // Büyüğün yaşı küçüğünkinin tam iki katı: küçük, aradaki fark kadar yaşındayken
+    if (gap > 0) {
+      const dd = fromDay(toDay(by) + gap);
+      const gecti = toDay(dd) <= toDay(today);
+      facts.push({ id: 'ikikat', metin: `${ilgi(old.ad)} yaşı ${ilgi(young.ad)} yaşının tam iki katı ${gecti ? 'idi' : 'olacak'}: ${trDate(dd)}.`, tarih: iso(dd), gecti });
+    }
+    const birlikte = daysBetween(by, today);
+    facts.push({ id: 'birlikte', metin: `İkisi aynı dünyada ${birlikte.toLocaleString('tr-TR')} gündür birlikte.`, deger: birlikte });
+  }
+  return facts;
+}
+
+// Ailenin yaşları toplamı hedefe ne zaman ulaşır (yaşları gün olarak, yıla bölerek topluyorum)
+function sumAgeDate(people, target) {
+  const births = cleanPeople(people).map(p => toDay(parseDate(p.dogum)));
+  if (!births.length) return null;
+  const n = births.length;
+  const t = Math.ceil((target * YEAR_DAYS + births.reduce((s, b) => s + b, 0)) / n);
+  // herkes doğmuş olmalı; değilse en genç doğduğunda toplam zaten hedefi geçmiş olur
+  const latest = Math.max(...births);
+  return t >= latest ? fromDay(t) : null;
+}
+
+function sumAgeYears(people, todayIso) {
+  const today = toDay(parseDate(todayIso));
+  return cleanPeople(people).reduce((s, p) => s + Math.max(0, today - toDay(parseDate(p.dogum))), 0) / YEAR_DAYS;
+}
+
+// Sıradaki "yuvarlak" doğum günü (10, 20, 30…)
+function nextRound(person, todayIso) {
+  const today = parseDate(todayIso), b = parseDate(person.dogum);
+  const yas = ageOn(b, today);
+  const hedef = Math.floor(yas / 10) * 10 + 10;
+  const d = addYears(b, hedef);
+  return { yas: hedef, tarih: iso(d), kalanGun: daysBetween(today, d) };
+}
+
+function personInfo(person, todayIso) {
+  const today = parseDate(todayIso), b = parseDate(person.dogum);
+  return {
+    yas: ageOn(b, today),
+    gun: daysBetween(b, today),
+    dogumGunu: weekday(b),
+    yuvarlak: nextRound(person, todayIso)
+  };
+}
+
+function exportBackup(people) { return JSON.stringify({ surum: 1, kisiler: cleanPeople(people) }, null, 2); }
+function importBackup(text) {
+  let d;
+  try { d = JSON.parse(text); } catch { throw new Error('Bu dosya JSON değil.'); }
+  if (!d || !Array.isArray(d.kisiler)) throw new Error('Yedekte kişi listesi yok.');
+  return cleanPeople(d.kisiler);
+}
+
+// Örnek aile uydurmadır
+const SAMPLE = [
+  { ad: 'Dedem', dogum: '1952-03-14' },
+  { ad: 'Annem', dogum: '1980-07-02' },
+  { ad: 'Ben', dogum: '2011-11-20' },
+  { ad: 'Kardeşim', dogum: '2016-02-29' }
+];
+
+return { SAMPLE, YEAR_DAYS, addYears, ageOn, ayrilma, cleanPeople, daysBetween, exportBackup, fromDay, ilgi, importBackup, iso, nextRound, pairFacts, parseDate, personInfo, sumAgeDate, sumAgeYears, toDay, trDate, weekday };
+})();
+// ---- app.mjs ----
+// Yaş Köprüsü: ekran ve düğmeler
+const { SAMPLE, cleanPeople, pairFacts, personInfo, sumAgeYears, sumAgeDate, trDate, parseDate, toDay, exportBackup, importBackup } = __core;
+
+const $ = id => document.getElementById(id);
+const STORE = 'yas-koprusu-v1';
+const COLORS = ['#ffcf3a', '#5fd7ff', '#ff8a3d', '#5fcf7a', '#c89bff', '#ff6b8a', '#f2c79b', '#8fd3c8'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const todayIso = () => new Date().toISOString().slice(0, 10);
+
+let people = [];
+let today = todayIso();
+let pick = { a: 0, b: 2 };
+
+function save() { try { localStorage.setItem(STORE, JSON.stringify({ people, pick })); } catch { /* gizli sekme */ } }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE));
+    if (!d) return false;
+    people = cleanPeople(d.people); if (d.pick) pick = d.pick;
+    return people.length > 0;
+  } catch { return false; }
+}
+
+function renderPeople() {
+  $('people').innerHTML = people.map((p, i) => {
+    const info = toDay(parseDate(p.dogum)) <= toDay(parseDate(today)) ? personInfo(p, today) : null;
+    return `<li><span class="dot" style="background:${COLORS[i % COLORS.length]}"></span>
+      <div><b>${esc(p.ad)}</b><small>${trDate(parseDate(p.dogum))} · ${info ? `${info.yas} yaşında · ${info.dogumGunu} doğmuş` : 'henüz doğmamış'}</small>
+      ${info ? `<small>${info.gun.toLocaleString('tr-TR')} gündür dünyada · ${info.yuvarlak.yas}. yaş gününe ${info.yuvarlak.kalanGun.toLocaleString('tr-TR')} gün</small>` : ''}</div>
+      <button type="button" class="del" data-i="${i}" aria-label="${esc(p.ad)} sil">✕</button></li>`;
+  }).join('');
+}
+
+function renderPick() {
+  const opts = people.map((p, i) => `<option value="${i}">${esc(p.ad)}</option>`).join('');
+  $('sA').innerHTML = opts; $('sB').innerHTML = opts;
+  if (pick.a >= people.length) pick.a = 0;
+  if (pick.b >= people.length || pick.b === pick.a) pick.b = people.length > 1 ? (pick.a + 1) % people.length : 0;
+  $('sA').value = pick.a; $('sB').value = pick.b;
+}
+
+function renderFacts() {
+  if (people.length < 2 || pick.a === pick.b) { $('facts').innerHTML = '<li class="past">İki farklı kişi seçmeliyim.</li>'; return; }
+  try {
+    const facts = pairFacts(people[pick.a], people[pick.b], today);
+    $('facts').innerHTML = facts.map(f => {
+      const cls = f.tarih ? (toDay(parseDate(f.tarih)) <= toDay(parseDate(today)) ? 'past' : 'future') : '';
+      return `<li class="${cls}">${esc(f.metin)}</li>`;
+    }).join('');
+  } catch (e) { $('facts').innerHTML = `<li class="past">${esc(e.message)}</li>`; }
+}
+
+function renderTimeline() {
+  if (!people.length) { $('timeline').innerHTML = ''; return; }
+  const t = toDay(parseDate(today));
+  const births = people.map(p => toDay(parseDate(p.dogum)));
+  const y0 = Math.floor(new Date(Math.min(...births) * 86400000).getUTCFullYear() / 10) * 10;
+  const y1 = Math.ceil((new Date(t * 86400000).getUTCFullYear() + 1) / 10) * 10;
+  const d0 = toDay({ y: y0, m: 1, d: 1 }), d1 = toDay({ y: y1, m: 1, d: 1 });
+  const x = d => ((d - d0) / (d1 - d0) * 100).toFixed(2);
+  const rows = people.map((p, i) => {
+    const b = births[i];
+    const end = Math.max(b, t);
+    return `<div class="row"><div class="bar" style="left:${x(b)}%;width:${(x(end) - x(b)).toFixed(2)}%;background:${COLORS[i % COLORS.length]}"></div>
+      <span class="lbl${x(b) > 55 ? ' out' : ''}" style="left:${x(b)}%">${esc(p.ad)}</span></div>`;
+  }).join('');
+  const ticks = [];
+  const step = y1 - y0 > 60 ? 20 : 10;
+  for (let y = y0; y <= y1; y += step) ticks.push(`<span style="left:${x(toDay({ y, m: 1, d: 1 }))}%">${y}</span>`);
+  $('timeline').innerHTML = rows + `<div class="axis">${ticks.join('')}</div>`
+    + `<div class="nowline" style="left:calc(10px + (100% - 20px) * ${x(t) / 100})" title="bugün"></div>`;
+}
+
+function renderSum() {
+  const s = sumAgeYears(people, today);
+  $('sumNow').textContent = s.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  const next = Math.floor(s / 50) * 50 + 50;
+  const items = [next, next + 50].map(h => {
+    const d = sumAgeDate(people, h);
+    return d ? `<li class="future">Yaşlarımızın toplamı ${trDate(d)} günü ${h} olacak.</li>` : '';
+  });
+  $('sumFacts').innerHTML = items.join('');
+}
+
+function renderAll() { renderPeople(); renderPick(); renderFacts(); renderTimeline(); renderSum(); save(); }
+
+/* ---------- olaylar ---------- */
+$('fAdd').addEventListener('submit', e => {
+  e.preventDefault();
+  const ad = $('iAd').value.trim(), dogum = $('iDogum').value;
+  if (!ad || !parseDate(dogum)) return;
+  people.push({ ad, dogum }); people = cleanPeople(people);
+  $('iAd').value = ''; $('iDogum').value = '';
+  renderAll(); toast(`${ad} eklendi`);
+});
+$('people').addEventListener('click', e => {
+  const b = e.target.closest('.del'); if (!b) return;
+  const p = people[+b.dataset.i];
+  if (!confirm(`${p.ad} silinsin mi?`)) return;
+  people.splice(+b.dataset.i, 1); renderAll();
+});
+$('sA').onchange = e => { pick.a = +e.target.value; renderFacts(); save(); };
+$('sB').onchange = e => { pick.b = +e.target.value; renderFacts(); save(); };
+$('iToday').addEventListener('change', e => { if (parseDate(e.target.value)) { today = e.target.value; renderAll(); } });
+$('bSample').onclick = () => {
+  if (people.length && !confirm('Örnek, şu anki listemin yerine geçsin mi?')) return;
+  people = cleanPeople(SAMPLE); pick = { a: 0, b: 2 }; renderAll(); toast('Örnek aile kondu (uydurma)');
+};
+$('bExport').onclick = () => {
+  const blob = new Blob([exportBackup(people)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'yas-koprusu-yedek.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('iImport').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = importBackup(await f.text());
+    if (people.length && !confirm('Yedek, şu anki listemin yerine geçsin mi?')) return;
+    people = d; renderAll(); toast('Yedek yüklendi');
+  } catch (err) { toast(err.message); }
+  e.target.value = '';
+});
+
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+$('iToday').value = today;
+if (!load()) people = cleanPeople(SAMPLE);
+renderAll();
+</script>
 </body>
 </html>

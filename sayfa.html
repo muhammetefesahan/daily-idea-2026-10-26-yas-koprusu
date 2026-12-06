@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yaş Köprüsü</title>
+<meta name="description" content="Ailemin doğum tarihlerini yazıyorum; kimin kimin yaşına ne zaman geleceğini, yaşların ne zaman iki katı olduğunu ve birlikte kaç gün yaşadığımızı görüyorum.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0709'/%3E%3Cpath d='M2 12q6-9 12 0' fill='none' stroke='%23ffcf3a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/*STIL*/</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>Yaş <span>Köprüsü</span></h1>
+    <p class="lead">Ailemin doğum tarihlerini yazıyorum. Kimin kimin yaşına ne zaman geleceğini, yaşların ne zaman iki katı olduğunu ve birlikte kaç gün yaşadığımızı görüyorum.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="cardHead">
+        <h2>Ailem</h2>
+        <button id="bSample" type="button">Örnek koy</button>
+      </div>
+      <ul class="people" id="people"></ul>
+      <form id="fAdd" class="add" autocomplete="off">
+        <input id="iAd" type="text" placeholder="Ad (ör. Babaannem)" maxlength="24" aria-label="Ad" required>
+        <input id="iDogum" type="date" aria-label="Doğum tarihi" required>
+        <button type="submit">+ Ekle</button>
+      </form>
+      <label class="today">Bugün sayılan gün <input id="iToday" type="date"></label>
+      <p class="hint">Başka bir günü seçersem hesaplar o güne göre yapılıyor. Her şey sadece bu tarayıcıda duruyor.</p>
+      <div class="backup">
+        <button id="bExport" type="button">Yedeğimi indir</button>
+        <label class="fileBtn">Yedeğimi yükle <input id="iImport" type="file" accept="application/json,.json"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>İki kişiyi seç</h2>
+      <div class="pick">
+        <select id="sA" aria-label="Birinci kişi"></select>
+        <span>⇄</span>
+        <select id="sB" aria-label="İkinci kişi"></select>
+      </div>
+      <ul class="facts" id="facts"></ul>
+
+      <h2 class="mt">Zaman çizgisi</h2>
+      <div class="timeline" id="timeline"></div>
+
+      <h2 class="mt">Ailemizin yaşları toplamı</h2>
+      <div class="sum">
+        <b id="sumNow">–</b>
+        <span>yıl</span>
+      </div>
+      <ul class="facts" id="sumFacts"></ul>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script type="module">/*BETIK*/</script>
+</body>
+</html>

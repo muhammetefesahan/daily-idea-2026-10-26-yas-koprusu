@@ -8,7 +8,7 @@ Aklıma bu geldi: Bugün "babası 83 yaşında, kızı 2023'te doğdu; kızı ba
 
 ## Ben nasıl kullanıyorum?
 
-1. Ben bu klasörde `python3 -m http.server 8000` çalıştırıyorum. Sonra `http://localhost:8000` açıyorum.
+1. Ben `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor.
 2. Ben "Ailem" kısmına ad ve doğum tarihi yazıp **+ Ekle** diyorum. Her kişinin altında yaşını, hangi gün doğduğunu, kaç gündür dünyada olduğunu ve sıradaki yuvarlak yaş gününe (20, 50, 80…) kaç gün kaldığını görüyorum.
 3. Ben sağda iki kişi seçiyorum. Araç bana şunları yazıyor:
    - Aradaki yaş farkı (yıl ve gün)
@@ -25,6 +25,7 @@ Ben "Örnek koy" ile hemen deneyebiliyorum. **Örnekteki aile ve doğum tarihler
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 Ben her tarihi 1 Ocak 1970'ten beri geçen gün sayısına çevirdim. Böylece iki tarih arasındaki farkı basit bir çıkarmayla buldum. Saat dilimi sonucu değiştirmesin diye her şeyi UTC ile hesapladım.
 
 Yaşı hesaplarken doğum yılından bugünkü yılı çıkardım; bu yılki doğum günü henüz gelmediyse bir eksilttim. 29 Şubat'ta doğanların doğum gününü artık yıl olmayan yıllarda **28 Şubat** saydım.
